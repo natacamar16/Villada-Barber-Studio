@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – Villada Barber Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+  <!-- LAYOUT: barra lateral izquierda + contenido derecho -->
+  <div class="dashboard-layout">
+
+    <!-- ========================
+         BARRA LATERAL (sidebar)
+    ======================== -->
+    <aside class="sidebar">
+
+      <!-- Logo del sidebar -->
+      <div class="sidebar-logo">
+        <img src="img/logo.png.jpeg" alt="Villada Barber Studio" />
+        <p class="sidebar-rol">Administrador</p>
+        <p class="sidebar-subtitulo">Panel de control</p>
+      </div>
+
+      <!-- Links del menú lateral -->
+      <nav class="sidebar-nav">
+
+        <!-- Cada link tiene un ícono y un texto -->
+        <a href="#" class="sidebar-link activo" onclick="mostrarVista('dashboard', this)">
+          🏠 <span>Dashboard</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="mostrarVista('citas', this)">
+          📅 <span>Citas</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="mostrarVista('clientes', this)">
+          👥 <span>Clientes</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="mostrarVista('barberos-admin', this)">
+          ✂ <span>Barberos</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="mostrarVista('servicios-admin', this)">
+          📋 <span>Servicios</span>
+        </a>
+        <a href="#" class="sidebar-link" onclick="mostrarVista('reportes', this)">
+          📊 <span>Reportes</span>
+        </a>
+
+        <!-- Separador -->
+        <div class="sidebar-separador"></div>
+
+        <!-- Volver al sitio público -->
+        <a href="villada-inicio.html" class="sidebar-link">
+          🌐 <span>Ver sitio</span>
+        </a>
+
+        <!-- Cerrar sesión -->
+        <a href="registro.html" class="sidebar-link sidebar-cerrar">
+          🚪 <span>Cerrar sesión</span>
+        </a>
+
+      </nav>
+    </aside>
+
+
+    <!-- ========================
+         CONTENIDO PRINCIPAL
+    ======================== -->
+    <main class="dashboard-main">
+
+      <!-- Encabezado del contenido -->
+      <div class="dashboard-header">
+        <div>
+          <h1 class="dashboard-titulo" id="titulo-vista">Panel Administrador</h1>
+          <p class="dashboard-fecha" id="fecha-hoy"></p>
+        </div>
+        <div class="dashboard-usuario">
+          <div class="usuario-avatar">A</div>
+          <div>
+            <p class="usuario-nombre">Administrador</p>
+            <p class="usuario-rol">Admin</p>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ========================
+           VISTA: DASHBOARD
+      ======================== -->
+      <div id="vista-dashboard" class="vista activa">
+
+        <!-- Tarjetas de estadísticas -->
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <div class="stat-icono">📅</div>
+            <div>
+              <p class="stat-label">Citas hoy</p>
+              <p class="stat-numero">8</p>
+              <p class="stat-link" onclick="mostrarVista('citas', null)">Ver todas las citas</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icono">✅</div>
+            <div>
+              <p class="stat-label">Confirmadas</p>
+              <p class="stat-numero">6</p>
+              <p class="stat-sublabel">75% del total</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icono">⏳</div>
+            <div>
+              <p class="stat-label">Pendientes</p>
+              <p class="stat-numero amarillo">2</p>
+              <p class="stat-sublabel">Por confirmar</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icono">❌</div>
+            <div>
+              <p class="stat-label">Canceladas</p>
+              <p class="stat-numero rojo">0</p>
+              <p class="stat-sublabel">0% del total</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tabla de citas de hoy -->
+        <div class="tabla-contenedor">
+          <div class="tabla-header">
+            <h3 class="tabla-titulo">Citas de hoy</h3>
+            <button class="btn-nueva-cita" onclick="mostrarVista('citas', null)">+ Nueva cita</button>
+          </div>
+
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Barbero</th>
+                <th>Estado</th>
+                <th>Teléfono</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>09:00 AM</td>
+                <td>Pedro Ramírez</td>
+                <td>Corte de cabello</td>
+                <td>Kevin Capote</td>
+                <td><span class="estado confirmada">Confirmada</span></td>
+                <td>300 123 4567</td>
+                <td>
+                  <button class="btn-tabla verde" title="Confirmar">✓</button>
+                  <button class="btn-tabla rojo" title="Cancelar">✕</button>
+                </td>
+              </tr>
+              <tr>
+                <td>10:00 AM</td>
+                <td>Luis Martínez</td>
+                <td>Arreglo de barba</td>
+                <td>Sebastian Villada</td>
+                <td><span class="estado confirmada">Confirmada</span></td>
+                <td>310 765 4321</td>
+                <td>
+                  <button class="btn-tabla verde" title="Confirmar">✓</button>
+                  <button class="btn-tabla rojo" title="Cancelar">✕</button>
+                </td>
+              </tr>
+              <tr>
+                <td>11:00 AM</td>
+                <td>Mario Castro</td>
+                <td>Corte + barba</td>
+                <td>Kevin Capote</td>
+                <td><span class="estado confirmada">Confirmada</span></td>
+                <td>301 234 5678</td>
+                <td>
+                  <button class="btn-tabla verde" title="Confirmar">✓</button>
+                  <button class="btn-tabla rojo" title="Cancelar">✕</button>
+                </td>
+              </tr>
+              <tr>
+                <td>12:00 PM</td>
+                <td>Andrés Villa</td>
+                <td>Corte de cabello</td>
+                <td>Andrés López</td>
+                <td><span class="estado pendiente">Pendiente</span></td>
+                <td>315 987 6543</td>
+                <td>
+                  <button class="btn-tabla verde" title="Confirmar">✓</button>
+                  <button class="btn-tabla rojo" title="Cancelar">✕</button>
+                </td>
+              </tr>
+              <tr>
+                <td>01:00 PM</td>
+                <td>David Torres</td>
+                <td>Arreglo de barba</td>
+                <td>Sebastian Villada</td>
+                <td><span class="estado pendiente">Pendiente</span></td>
+                <td>300 555 7788</td>
+                <td>
+                  <button class="btn-tabla verde" title="Confirmar">✓</button>
+                  <button class="btn-tabla rojo" title="Cancelar">✕</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- FIN vista dashboard -->
+
+
+      <!-- ========================
+           VISTA: CITAS
+      ======================== -->
+      <div id="vista-citas" class="vista">
+
+        <div class="tabla-contenedor">
+          <div class="tabla-header">
+            <h3 class="tabla-titulo">Todas las citas</h3>
+            <button class="btn-nueva-cita" onclick="alert('Redirigiendo a nueva cita...')">+ Nueva cita</button>
+          </div>
+
+          <!-- Filtro de estado -->
+          <div style="margin-bottom: 16px;">
+            <select class="selector" style="max-width: 200px;">
+              <option>Todos los estados</option>
+              <option>Confirmada</option>
+              <option>Pendiente</option>
+              <option>Cancelada</option>
+            </select>
+          </div>
+
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Barbero</th>
+                <th>Estado</th>
+                <th>Teléfono</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>09:00 AM</td>
+                <td>Pedro Ramírez</td>
+                <td>Corte de cabello</td>
+                <td>Kevin Capote</td>
+                <td><span class="estado confirmada">Confirmada</span></td>
+                <td>300 123 4567</td>
+                <td>
+                  <button class="btn-tabla verde">✓</button>
+                  <button class="btn-tabla rojo">✕</button>
+                </td>
+              </tr>
+              <tr>
+                <td>10:00 AM</td>
+                <td>Luis Martínez</td>
+                <td>Arreglo de barba</td>
+                <td>Sebastian Villada</td>
+                <td><span class="estado confirmada">Confirmada</span></td>
+                <td>310 765 4321</td>
+                <td>
+                  <button class="btn-tabla verde">✓</button>
+                  <button class="btn-tabla rojo">✕</button>
+                </td>
+              </tr>
+              <tr>
+                <td>12:00 PM</td>
+                <td>Andrés Villa</td>
+                <td>Corte de cabello</td>
+                <td>Andrés López</td>
+                <td><span class="estado pendiente">Pendiente</span></td>
+                <td>315 987 6543</td>
+                <td>
+                  <button class="btn-tabla verde">✓</button>
+                  <button class="btn-tabla rojo">✕</button>
+                </td>
+              </tr>
+              <tr>
+                <td>03:00 PM</td>
+                <td>Felipe González</td>
+                <td>Corte de cabello</td>
+                <td>Andrés López</td>
+                <td><span class="estado confirmada">Confirmada</span></td>
+                <td>310 222 3344</td>
+                <td>
+                  <button class="btn-tabla verde">✓</button>
+                  <button class="btn-tabla rojo">✕</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- FIN vista citas -->
+
+
+      <!-- ========================
+           VISTA: CLIENTES
+      ======================== -->
+      <div id="vista-clientes" class="vista">
+
+        <div class="tabla-contenedor">
+          <div class="tabla-header">
+            <h3 class="tabla-titulo">Lista de clientes</h3>
+          </div>
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Total citas</th>
+                <th>Último servicio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pedro Ramírez</td>
+                <td>pedro@correo.com</td>
+                <td>300 123 4567</td>
+                <td>12</td>
+                <td>Corte de cabello</td>
+              </tr>
+              <tr>
+                <td>Luis Martínez</td>
+                <td>luis@correo.com</td>
+                <td>310 765 4321</td>
+                <td>8</td>
+                <td>Arreglo de barba</td>
+              </tr>
+              <tr>
+                <td>Mario Castro</td>
+                <td>mario@correo.com</td>
+                <td>301 234 5678</td>
+                <td>5</td>
+                <td>Corte + barba</td>
+              </tr>
+              <tr>
+                <td>David Torres</td>
+                <td>david@correo.com</td>
+                <td>300 555 7788</td>
+                <td>3</td>
+                <td>Arreglo de barba</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- FIN vista clientes -->
+
+
+      <!-- ========================
+           VISTA: BARBEROS (admin)
+      ======================== -->
+      <div id="vista-barberos-admin" class="vista">
+
+        <div class="tabla-contenedor">
+          <div class="tabla-header">
+            <h3 class="tabla-titulo">Gestión de barberos</h3>
+          </div>
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Barbero</th>
+                <th>Especialidad</th>
+                <th>Citas este mes</th>
+                <th>Ingresos</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kevin Capote</td>
+                <td>Corte y fades</td>
+                <td>55</td>
+                <td>$2.500.000</td>
+                <td><span class="estado confirmada">Activo</span></td>
+              </tr>
+              <tr>
+                <td>Sebastian Villada</td>
+                <td>Barba y afeitado</td>
+                <td>48</td>
+                <td>$2.200.000</td>
+                <td><span class="estado confirmada">Activo</span></td>
+              </tr>
+              <tr>
+                <td>Andrés López</td>
+                <td>Estilo clásico</td>
+                <td>42</td>
+                <td>$1.900.000</td>
+                <td><span class="estado confirmada">Activo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- FIN vista barberos admin -->
+
+
+      <!-- ========================
+           VISTA: SERVICIOS (admin)
+      ======================== -->
+      <div id="vista-servicios-admin" class="vista">
+
+        <div class="tabla-contenedor">
+          <div class="tabla-header">
+            <h3 class="tabla-titulo">Gestión de servicios</h3>
+          </div>
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Precio</th>
+                <th>Duración</th>
+                <th>Veces solicitado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Corte de cabello</td>
+                <td>$25.000</td>
+                <td>45 min</td>
+                <td>63 veces</td>
+              </tr>
+              <tr>
+                <td>Arreglo de barba</td>
+                <td>$20.000</td>
+                <td>30 min</td>
+                <td>40 veces</td>
+              </tr>
+              <tr>
+                <td>Corte + barba</td>
+                <td>$40.000</td>
+                <td>75 min</td>
+                <td>48 veces</td>
+              </tr>
+              <tr>
+                <td>Tratamiento capilar</td>
+                <td>$35.000</td>
+                <td>60 min</td>
+                <td>22 veces</td>
+              </tr>
+              <tr>
+                <td>Paquete VIP</td>
+                <td>$70.000</td>
+                <td>2 horas</td>
+                <td>15 veces</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- FIN vista servicios admin -->
+
+
+      <!-- ========================
+           VISTA: REPORTES
+      ======================== -->
+      <div id="vista-reportes" class="vista">
+
+        <!-- Estadísticas generales del mes -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icono">📅</div>
+            <div>
+              <p class="stat-label">Citas mes actual</p>
+              <p class="stat-numero">158</p>
+              <p class="stat-sublabel" style="color: #2ecc71;">↑ 7% vs mes anterior</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icono">💰</div>
+            <div>
+              <p class="stat-label">Total ingresos</p>
+              <p class="stat-numero">$15.200.000</p>
+              <p class="stat-sublabel" style="color: #2ecc71;">↑ 5% vs mes anterior</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icono">👥</div>
+            <div>
+              <p class="stat-label">Clientes atendidos</p>
+              <p class="stat-numero">145</p>
+              <p class="stat-sublabel" style="color: #2ecc71;">↑ 2% vs mes anterior</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icono">💳</div>
+            <div>
+              <p class="stat-label">Promedio por cita</p>
+              <p class="stat-numero">$45.000</p>
+              <p class="stat-sublabel" style="color: #e74c3c;">↓ 1% vs mes anterior</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumen por barbero -->
+        <div class="tabla-contenedor">
+          <div class="tabla-header">
+            <h3 class="tabla-titulo">Resumen por barbero (mes actual)</h3>
+          </div>
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Barbero</th>
+                <th>Citas totales</th>
+                <th>Ingresos totales</th>
+                <th>Promedio</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Kevin Capote</td>
+                <td>55</td>
+                <td>$2.500.000</td>
+                <td>$45.000</td>
+                <td><span class="estado destacada">Destacado</span></td>
+              </tr>
+              <tr>
+                <td>Sebastian Villada</td>
+                <td>48</td>
+                <td>$2.200.000</td>
+                <td>$46.000</td>
+                <td><span class="estado confirmada">Activo</span></td>
+              </tr>
+              <tr>
+                <td>Andrés López</td>
+                <td>42</td>
+                <td>$1.900.000</td>
+                <td>$45.000</td>
+                <td><span class="estado confirmada">Activo</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+      <!-- FIN vista reportes -->
+
+    </main>
+  </div>
+  <!-- FIN dashboard-layout -->
+
+  <script src="js/scripts.js"></script>
+  <script>
+    /* Muestra la fecha de hoy en el header */
+    var opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('fecha-hoy').textContent = new Date().toLocaleDateString('es-CO', opciones);
+  </script>
+</body>
+</html>

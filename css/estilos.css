@@ -1,0 +1,1680 @@
+/* =====================================================
+   VILLADA BARBER STUDIO - Estilos
+   
+   Cómo leer este archivo:
+   - Cada bloque tiene un título entre == que dice qué parte de la página estiliza
+   - Las propiedades más usadas son:
+     color            = color del texto
+     background-color = color del fondo
+     font-size        = tamaño del texto
+     padding          = espacio ADENTRO del elemento
+     margin           = espacio AFUERA del elemento
+     border           = borde del elemento
+     width / height   = ancho / alto
+===================================================== */
+
+
+/* =====================================================
+   == ESTILOS GENERALES ==
+   Se aplican a TODA la página
+===================================================== */
+
+/* Quita el margen y padding que el navegador agrega por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* hace que el padding no agrande los elementos */
+}
+
+/* Estilo base del cuerpo de la página */
+body {
+  background-color: #000000; /* fondo negro */
+  color: #FFFFFF;             /* texto blanco */
+  font-family: 'Roboto', sans-serif; /* fuente general */
+  font-weight: 300;           /* texto delgado */
+}
+
+
+/* =====================================================
+   == BARRA DE NAVEGACIÓN ==
+   La barra que aparece arriba en todas las páginas
+===================================================== */
+
+nav {
+  display: flex;              /* pone los elementos en fila */
+  justify-content: space-between; /* logo a la izquierda, links a la derecha */
+  align-items: center;        /* los centra verticalmente */
+  padding: 20px 60px;         /* espacio interno: 20px arriba/abajo, 60px a los lados */
+  background-color: #000000;  /* fondo negro */
+  border-bottom: 1px solid #C9A227; /* línea dorada abajo */
+  position: sticky;           /* se queda fija al hacer scroll */
+  top: 0;                     /* pegada arriba */
+  z-index: 100;               /* se muestra encima de todo */
+}
+
+/* Imagen del logo */
+.logo {
+  text-decoration: none; /* quita el subrayado del link */
+}
+
+.logo img {
+  height: 55px; /* altura del logo */
+}
+
+/* Lista de links del menú */
+.nav-links {
+  list-style: none; /* quita los puntos de la lista */
+  display: flex;    /* pone los links en fila */
+  gap: 35px;        /* espacio entre cada link */
+}
+
+/* Cada link del menú */
+.nav-links a {
+  text-decoration: none;      /* quita el subrayado */
+  color: #BFBFBF;             /* color gris claro */
+  font-size: 14px;            /* tamaño del texto */
+  font-weight: 500;           /* texto semi-negrita */
+  letter-spacing: 1px;        /* espacio entre letras */
+  text-transform: uppercase;  /* letras en mayúscula */
+}
+
+/* Efecto al pasar el mouse por un link */
+.nav-links a:hover {
+  color: #C9A227; /* se pone dorado */
+}
+
+/* Link de la página actual (resaltado en dorado) */
+.nav-links a.activo {
+  color: #C9A227;
+  border-bottom: 2px solid #C9A227; /* línea dorada abajo */
+  padding-bottom: 2px;
+}
+
+/* Botón "Reservar cita" de la navbar */
+.btn-nav {
+  background-color: #C9A227; /* fondo dorado */
+  color: #000000;             /* texto negro */
+  padding: 10px 22px;         /* espacio interno */
+  border-radius: 6px;         /* esquinas redondeadas */
+  text-decoration: none;      /* quita subrayado */
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Efecto hover del botón nav */
+.btn-nav:hover {
+  background-color: #e0b52e; /* dorado más claro */
+}
+
+
+/* =====================================================
+   == BOTONES REUTILIZABLES ==
+   Se usan en varias páginas
+===================================================== */
+
+/* Botón principal dorado (ej: "Reservar cita") */
+.btn-primario {
+  background-color: #C9A227;
+  color: #000000;
+  padding: 14px 30px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer; /* muestra la manito al pasar el mouse */
+}
+
+.btn-primario:hover {
+  background-color: #e0b52e;
+}
+
+/* Botón secundario con borde blanco (ej: "Registro") */
+.btn-secundario {
+  background-color: transparent; /* sin fondo */
+  color: #FFFFFF;
+  padding: 14px 30px;
+  border-radius: 6px;
+  border: 1px solid #FFFFFF;     /* borde blanco */
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.btn-secundario:hover {
+  border-color: #C9A227; /* borde se pone dorado */
+  color: #C9A227;        /* texto se pone dorado */
+}
+
+
+/* =====================================================
+   == ELEMENTOS DECORATIVOS ==
+   Usados en títulos de sección
+===================================================== */
+
+/* Título de cada sección */
+.seccion-titulo {
+  font-family: 'Playfair Display', serif; /* fuente elegante */
+  font-size: 36px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Decorador: línea — ✂ — línea */
+.decorador {
+  display: flex;          /* pone en fila: línea, tijera, línea */
+  align-items: center;    /* los centra verticalmente */
+  justify-content: center;/* los centra horizontalmente */
+  gap: 12px;              /* espacio entre cada elemento */
+  margin-bottom: 50px;
+  color: #C9A227;
+}
+
+/* Las líneas a los lados del decorador */
+.decorador::before,
+.decorador::after {
+  content: '';            /* crea un elemento vacío */
+  display: block;
+  width: 80px;            /* largo de la línea */
+  height: 1px;            /* grosor de la línea */
+  background-color: #C9A227;
+}
+
+
+/* =====================================================
+   == MOSTRAR / OCULTAR SECCIONES ==
+   Usado para cambiar entre vistas (ej: registro/login)
+===================================================== */
+
+/* Por defecto, una sección está oculta */
+.seccion {
+  display: none;
+}
+
+/* Cuando tiene la clase "activa", se muestra */
+.seccion.activa {
+  display: block;
+}
+
+
+/* =====================================================
+   == PIE DE PÁGINA ==
+===================================================== */
+
+footer {
+  background-color: #000000;
+  border-top: 1px solid #C9A227; /* línea dorada arriba */
+  padding: 30px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: #FFFFFF;
+  letter-spacing: 2px;
+}
+
+.footer-logo span {
+  color: #C9A227; /* la V del logo en dorado */
+}
+
+.footer-texto {
+  font-size: 13px;
+  color: #BFBFBF;
+}
+
+
+/* =====================================================
+   == PÁGINA DE INICIO: SECCIÓN HERO ==
+   La sección grande con el eslogan
+===================================================== */
+
+.hero {
+  min-height: 85vh;       /* ocupa el 85% de la pantalla de alto */
+  display: flex;
+  flex-direction: column; /* apila los elementos en columna */
+  justify-content: center;
+  align-items: flex-start; /* los alinea a la izquierda */
+  padding: 80px 60px;
+  /* Fondo: imagen de barbería con oscurecido encima */
+  background: linear-gradient(to right, rgba(0,0,0,0.95) 50%, rgba(0,0,0,0.6) 100%),
+              url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400') center/cover no-repeat;
+}
+
+.hero-subtitulo {
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #C9A227;
+  margin-bottom: 20px;
+}
+
+.hero-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.1;       /* espacio entre líneas */
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+/* La parte dorada del título */
+.hero-titulo .dorado {
+  color: #C9A227;
+}
+
+.hero-descripcion {
+  font-size: 16px;
+  color: #BFBFBF;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  max-width: 420px;       /* ancho máximo del texto */
+  line-height: 1.7;       /* espacio entre líneas */
+}
+
+/* Contenedor de los dos botones del hero */
+.hero-botones {
+  display: flex;
+  gap: 15px; /* espacio entre botones */
+}
+
+
+/* =====================================================
+   == PÁGINA DE INICIO: SECCIÓN SERVICIOS ==
+===================================================== */
+
+.seccion-servicios {
+  background-color: #000000;
+  padding: 80px 60px;
+  text-align: center;
+}
+
+/* Las 3 tarjetas de servicios en columnas */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* 3 columnas iguales */
+  gap: 25px;
+}
+
+/* Cada tarjeta de servicio */
+.tarjeta-servicio {
+  background-color: #1A1A1A;
+  border-radius: 8px;
+  overflow: hidden; /* oculta lo que salga de la tarjeta */
+  text-align: left;
+}
+
+/* Efecto al pasar el mouse: sube un poco */
+.tarjeta-servicio:hover {
+  transform: translateY(-6px);
+}
+
+/* Imagen de la tarjeta */
+.tarjeta-imagen {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* recorta la imagen para que llene el espacio */
+  display: block;
+}
+
+/* Contenido de la tarjeta (debajo de la imagen) */
+.tarjeta-contenido {
+  padding: 25px;
+}
+
+/* Nombre del servicio */
+.tarjeta-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+/* Descripción del servicio */
+.tarjeta-descripcion {
+  font-size: 14px;
+  color: #BFBFBF;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Botón "Ver más" */
+.btn-ver-mas {
+  display: inline-block;
+  border: 1px solid #C9A227;
+  color: #C9A227;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn-ver-mas:hover {
+  background-color: #C9A227;
+  color: #000000;
+}
+
+
+/* =====================================================
+   == PÁGINA DE INICIO: SECCIÓN BARBEROS ==
+===================================================== */
+
+.seccion-barberos {
+  background-color: #1A1A1A;
+  padding: 80px 60px;
+  text-align: center;
+}
+
+/* Las 3 tarjetas de barberos en columnas */
+.barberos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+}
+
+/* Cada tarjeta de barbero */
+.tarjeta-barbero {
+  display: flex;          /* foto y texto en fila */
+  align-items: center;
+  gap: 15px;
+  background-color: rgba(255,255,255,0.04); /* blanco muy transparente */
+  border: 1px solid rgba(201,162,39,0.2);   /* borde dorado suave */
+  border-radius: 8px;
+  padding: 20px;
+  text-align: left;
+}
+
+.tarjeta-barbero:hover {
+  border-color: #C9A227; /* borde se vuelve dorado al hacer hover */
+}
+
+/* Foto circular del barbero */
+.barbero-foto {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;    /* hace la imagen redonda */
+  border: 2px solid #C9A227;
+  object-fit: cover;
+}
+
+.barbero-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.barbero-especialidad {
+  font-size: 13px;
+  color: #BFBFBF;
+}
+
+
+/* =====================================================
+   == PÁGINA REGISTRO / LOGIN ==
+===================================================== */
+
+/* Fondo de la página con imagen oscurecida */
+.pagina {
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: center;     /* centra verticalmente */
+  min-height: calc(100vh - 97px); /* alto total menos el navbar */
+  padding: 40px 20px;
+  background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)),
+              url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1400') center/cover no-repeat;
+}
+
+/* La tarjeta blanca del formulario */
+.tarjeta {
+  background-color: #1A1A1A;
+  border: 1px solid rgba(201,162,39,0.3);
+  border-radius: 10px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px; /* ancho máximo */
+}
+
+/* Título de la tarjeta */
+.tarjeta-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Texto de pasos: "1. Nombre → 2. Correo..." */
+.pasos {
+  font-size: 12px;
+  color: #BFBFBF;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.pasos span {
+  color: #C9A227; /* el paso activo en dorado */
+  font-weight: 500;
+}
+
+/* Línea dorada decorativa */
+.separador {
+  width: 50px;
+  height: 2px;
+  background-color: #C9A227;
+  margin: 0 auto 28px auto; /* centrada y con espacio abajo */
+}
+
+/* Cada campo del formulario */
+.campo {
+  margin-bottom: 18px;
+}
+
+/* Etiqueta encima del campo */
+.campo label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #BFBFBF;
+  margin-bottom: 8px;
+}
+
+/* Para posicionar el ícono del ojo dentro del input */
+.input-contenedor {
+  position: relative;
+}
+
+/* El campo de texto */
+.campo input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  outline: none; /* quita el borde azul al hacer clic */
+}
+
+/* Borde dorado cuando el campo está activo */
+.campo input:focus {
+  border-color: #C9A227;
+}
+
+/* Texto de ayuda dentro del campo */
+.campo input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+/* Ícono del ojo (mostrar/ocultar contraseña) */
+.ojo {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%); /* lo centra verticalmente */
+  cursor: pointer;
+  color: #BFBFBF;
+  font-size: 16px;
+}
+
+.ojo:hover {
+  color: #C9A227;
+}
+
+/* Botón principal del formulario */
+.btn-principal {
+  width: 100%;
+  padding: 14px;
+  background-color: #C9A227;
+  color: #000000;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn-principal:hover {
+  background-color: #e0b52e;
+}
+
+/* Links debajo del botón */
+.links-extra {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.links-extra p {
+  font-size: 13px;
+  color: #BFBFBF;
+  margin-bottom: 10px;
+}
+
+.links-extra a {
+  color: #C9A227;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.links-extra a:hover {
+  text-decoration: underline;
+}
+
+/* Mensaje de error (oculto por defecto) */
+.mensaje-error {
+  background-color: rgba(231,76,60,0.15);
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #e74c3c;
+  margin-bottom: 16px;
+  display: none;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: CABECERA ==
+===================================================== */
+
+.cabecera {
+  text-align: center;
+  padding: 50px 60px 30px;
+}
+
+.cabecera h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.cabecera p {
+  font-size: 15px;
+  color: #BFBFBF;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: PESTAÑAS ==
+   Los botones "Reservar" / "Gestionar"
+===================================================== */
+
+.pestanas {
+  display: flex;
+  justify-content: center;
+  margin: 0 60px 30px;
+  border-bottom: 1px solid rgba(201,162,39,0.3);
+}
+
+/* Cada pestaña */
+.pestana {
+  padding: 12px 35px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #BFBFBF;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+}
+
+.pestana:hover {
+  color: #C9A227;
+}
+
+/* Pestaña actualmente seleccionada */
+.pestana.activa {
+  color: #C9A227;
+  border-bottom: 3px solid #C9A227;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: GRID PRINCIPAL ==
+   Las 3 columnas del formulario de cita
+===================================================== */
+
+/* 3 columnas: izquierda, centro, derecha */
+.grid-citas {
+  display: grid;
+  grid-template-columns: 1fr 1fr 320px; /* las 2 primeras iguales, la última fija */
+  gap: 20px;
+  padding: 0 60px 60px;
+}
+
+/* Cada bloque/tarjeta dentro del grid */
+.bloque {
+  background-color: #1A1A1A;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 16px;
+}
+
+/* Título de cada paso (círculo dorado + texto) */
+.paso-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+/* El círculo dorado con el número */
+.paso-numero {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;        /* círculo */
+  background-color: #C9A227;
+  color: #000000;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paso-titulo h3 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: SELECTOR DE SERVICIO/BARBERO ==
+===================================================== */
+
+.selector {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  outline: none;
+  cursor: pointer;
+}
+
+.selector:focus {
+  border-color: #C9A227;
+}
+
+.selector option {
+  background-color: #1A1A1A;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: CALENDARIO ==
+===================================================== */
+
+/* Encabezado del calendario (mes y flechas) */
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Nombre del mes */
+.cal-mes {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Botones de flecha del calendario */
+.cal-btn {
+  background: none;
+  border: 1px solid rgba(201,162,39,0.3);
+  color: #C9A227;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.cal-btn:hover {
+  background-color: rgba(201,162,39,0.15);
+}
+
+/* Fila con los nombres de los días (LUN, MAR...) */
+.cal-dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 columnas iguales */
+  margin-bottom: 8px;
+}
+
+.cal-dia-nombre {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: #BFBFBF;
+  padding: 5px 0;
+}
+
+/* Grid de los días del mes */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+/* Cada día del calendario */
+.cal-dia {
+  text-align: center;
+  padding: 8px 4px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cal-dia:hover {
+  background-color: rgba(201,162,39,0.2);
+}
+
+/* Día seleccionado */
+.cal-dia.seleccionado {
+  background-color: #C9A227;
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Días de otro mes (grises) */
+.cal-dia.otro-mes {
+  color: rgba(255,255,255,0.2);
+  cursor: default;
+}
+
+/* El día de hoy */
+.cal-dia.hoy {
+  border: 1px solid #C9A227;
+  color: #C9A227;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: BOTONES DE HORA ==
+===================================================== */
+
+/* Grid de 3 columnas para las horas */
+.horas-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+/* Cada botón de hora */
+.hora-btn {
+  padding: 10px 6px;
+  background-color: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  color: #BFBFBF;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.hora-btn:hover {
+  border-color: #C9A227;
+  color: #C9A227;
+}
+
+/* Hora seleccionada */
+.hora-btn.seleccionada {
+  background-color: #C9A227;
+  border-color: #C9A227;
+  color: #000000;
+  font-weight: 500;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: CAMPOS DE DATOS ==
+===================================================== */
+
+/* 2 columnas para los campos de datos */
+.campos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: RESUMEN ==
+   La columna derecha con el resumen de la cita
+===================================================== */
+
+.resumen {
+  background-color: #1A1A1A;
+  border-radius: 8px;
+  padding: 25px;
+  position: sticky; /* se queda visible mientras haces scroll */
+  top: 100px;
+}
+
+.resumen h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Cada línea del resumen */
+.resumen-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.resumen-icono {
+  font-size: 18px;
+}
+
+/* Etiqueta pequeña (SERVICIO, BARBERO...) */
+.resumen-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #C9A227;
+  margin-bottom: 3px;
+}
+
+/* Valor del resumen */
+.resumen-valor {
+  font-size: 14px;
+}
+
+/* Nota informativa al final del resumen */
+.resumen-nota {
+  background-color: rgba(201,162,39,0.08);
+  border: 1px solid rgba(201,162,39,0.2);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 12px;
+  color: #BFBFBF;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: BOTÓN CONFIRMAR ==
+===================================================== */
+
+.contenedor-boton {
+  padding: 0 60px 60px;
+}
+
+.btn-confirmar {
+  width: 100%;
+  padding: 16px;
+  background-color: #C9A227;
+  color: #000000;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-confirmar:hover {
+  background-color: #e0b52e;
+}
+
+
+/* =====================================================
+   == PÁGINA DE CITAS: GESTIONAR ==
+   La vista para modificar o cancelar una cita
+===================================================== */
+
+/* 2 columnas: izquierda (formulario), derecha (resumen+acciones) */
+.gestionar-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  padding: 0 60px 60px;
+}
+
+/* Bloque de acciones (cancelar / modificar) */
+.acciones {
+  background-color: #1A1A1A;
+  border-radius: 8px;
+  padding: 25px;
+  position: sticky;
+  top: 100px;
+}
+
+.acciones h3 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* Botón cancelar (rojo) */
+.btn-cancelar {
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  border: 1px solid #e74c3c;
+  color: #e74c3c;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.btn-cancelar:hover {
+  background-color: rgba(231,76,60,0.15);
+}
+
+/* Botón modificar (dorado) */
+.btn-modificar {
+  width: 100%;
+  padding: 12px;
+  background-color: #C9A227;
+  border: none;
+  color: #000000;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-modificar:hover {
+  background-color: #e0b52e;
+}
+
+.nota-confirmacion {
+  margin-top: 16px;
+  font-size: 11px;
+  color: #BFBFBF;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Servicio ya agregado en gestionar */
+.servicio-agregado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background-color: rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.servicio-agregado span {
+  font-size: 14px;
+  flex: 1; /* ocupa todo el espacio disponible */
+}
+
+/* Botón X para quitar un servicio */
+.btn-quitar {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* Botón para añadir otro servicio */
+.btn-anadir {
+  width: 100%;
+  padding: 10px;
+  background-color: transparent;
+  border: 1px dashed rgba(201,162,39,0.4); /* borde punteado dorado */
+  color: #C9A227;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-anadir:hover {
+  background-color: rgba(201,162,39,0.08);
+}
+
+/* Botón guardar cambios */
+.btn-guardar {
+  width: 100%;
+  padding: 14px;
+  background-color: #C9A227;
+  color: #000000;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.btn-guardar:hover {
+  background-color: #e0b52e;
+}
+
+
+/* =====================================================
+   == PÁGINA SERVICIOS ==
+===================================================== */
+
+.seccion-servicios-pagina {
+  padding: 0 60px 80px;
+}
+
+/* Tarjeta grande de servicio: imagen + contenido en fila */
+.tarjeta-servicio-grande {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* imagen y texto en 2 columnas */
+  gap: 0;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #1A1A1A;
+  border: 1px solid rgba(201,162,39,0.15);
+}
+
+/* Versión invertida: primero el texto, luego la imagen */
+.tarjeta-servicio-grande.invertida {
+  direction: rtl; /* invierte el orden */
+}
+
+.tarjeta-servicio-grande.invertida > * {
+  direction: ltr; /* vuelve el texto a normal */
+}
+
+.tarjeta-imagen-grande {
+  width: 80%;
+  height: 80%;
+  min-height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-contenido-grande {
+  padding: 40px;
+  display: flex;
+  flex-direction: column; /* apila los elementos en columna */
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Número decorativo grande */
+.servicio-numero {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  font-weight: 900;
+  color: rgba(201,162,39,0.15); /* dorado muy transparente */
+  line-height: 1;
+}
+
+.tarjeta-nombre-grande {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.tarjeta-descripcion-grande {
+  font-size: 15px;
+  color: #BFBFBF;
+  line-height: 1.7;
+}
+
+/* Fila con precio y duración */
+.servicio-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.servicio-precio {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #C9A227;
+}
+
+.servicio-duracion {
+  font-size: 14px;
+  color: #BFBFBF;
+}
+
+/* Tarjeta VIP: ocupa todo el ancho, centrada */
+.tarjeta-vip {
+  background: linear-gradient(135deg, #1A1A1A 0%, #2a2200 100%);
+  border: 1px solid #C9A227;
+  border-radius: 10px;
+  padding: 50px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Etiqueta "MÁS POPULAR" */
+.vip-badge {
+  background-color: #C9A227;
+  color: #000000;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+
+/* =====================================================
+   == PÁGINA BARBEROS ==
+===================================================== */
+
+.seccion-barberos-pagina {
+  padding: 0 60px 80px;
+}
+
+/* Tarjeta grande de barbero */
+.tarjeta-barbero-grande {
+  display: grid;
+  grid-template-columns: 350px 1fr; /* foto fija, texto flexible */
+  gap: 0;
+  margin-bottom: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #1A1A1A;
+  border: 1px solid rgba(201,162,39,0.15);
+}
+
+.tarjeta-barbero-grande.invertida {
+  direction: rtl;
+}
+
+.tarjeta-barbero-grande.invertida > * {
+  direction: ltr;
+}
+
+/* Contenedor de la foto (para posicionar el número decorativo) */
+.barbero-foto-contenedor {
+  position: relative;
+  overflow: hidden;
+}
+
+.barbero-foto-grande {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Número decorativo sobre la foto */
+.barbero-numero-deco {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 900;
+  color: rgba(201,162,39,0.3);
+  line-height: 1;
+}
+
+.barbero-info {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* "Master Barber", "Senior Barber"... */
+.barbero-rol {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #C9A227;
+}
+
+.barbero-nombre-grande {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.barbero-bio {
+  font-size: 15px;
+  color: #BFBFBF;
+  line-height: 1.7;
+}
+
+/* Etiquetas de servicios del barbero */
+.barbero-servicios {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap; /* si no caben, van a la siguiente línea */
+}
+
+.barbero-tag {
+  background-color: rgba(201,162,39,0.1);
+  border: 1px solid rgba(201,162,39,0.3);
+  color: #C9A227;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   == DASHBOARD ==
+===================================================== */
+
+/* Layout principal: sidebar izquierdo + contenido derecho */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr; /* sidebar fijo, contenido flexible */
+  min-height: 100vh;
+}
+
+/* Barra lateral */
+.sidebar {
+  background-color: #0d0d0d;
+  border-right: 1px solid rgba(201,162,39,0.2);
+  display: flex;
+  flex-direction: column;
+  position: sticky; /* se queda fija al hacer scroll */
+  top: 0;
+  height: 100vh;
+  overflow-y: auto; /* scroll si hay muchos links */
+}
+
+/* Logo en el sidebar */
+.sidebar-logo {
+  padding: 30px 20px;
+  border-bottom: 1px solid rgba(201,162,39,0.15);
+  text-align: center;
+}
+
+.sidebar-logo img {
+  height: 50px;
+  margin-bottom: 10px;
+}
+
+.sidebar-rol {
+  font-size: 13px;
+  font-weight: 500;
+  color: #FFFFFF;
+  letter-spacing: 1px;
+}
+
+.sidebar-subtitulo {
+  font-size: 11px;
+  color: #BFBFBF;
+  letter-spacing: 1px;
+}
+
+/* Navegación del sidebar */
+.sidebar-nav {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cada link del sidebar */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: #BFBFBF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: background-color 0.2s, color 0.2s;
+  border-left: 3px solid transparent; /* borde izquierdo invisible por defecto */
+}
+
+.sidebar-link:hover {
+  background-color: rgba(201,162,39,0.08);
+  color: #FFFFFF;
+}
+
+/* Link activo */
+.sidebar-link.activo {
+  background-color: rgba(201,162,39,0.12);
+  color: #C9A227;
+  border-left: 3px solid #C9A227; /* borde dorado a la izquierda */
+}
+
+/* Línea separadora en el sidebar */
+.sidebar-separador {
+  height: 1px;
+  background-color: rgba(255,255,255,0.08);
+  margin: 10px 20px;
+}
+
+/* Link de cerrar sesión en rojo */
+.sidebar-cerrar {
+  color: #e74c3c;
+  margin-top: auto;
+}
+
+.sidebar-cerrar:hover {
+  background-color: rgba(231,76,60,0.1);
+  color: #e74c3c;
+}
+
+/* Contenido principal del dashboard */
+.dashboard-main {
+  background-color: #111111;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* Encabezado del contenido */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.dashboard-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.dashboard-fecha {
+  font-size: 13px;
+  color: #BFBFBF;
+  text-transform: capitalize;
+}
+
+/* Info del usuario en la esquina */
+.dashboard-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Círculo con la inicial del usuario */
+.usuario-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #C9A227;
+  color: #000000;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.usuario-nombre {
+  font-size: 14px;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.usuario-rol {
+  font-size: 12px;
+  color: #BFBFBF;
+}
+
+/* Vistas del dashboard (se muestran/ocultan con JS) */
+.vista { display: none; }
+.vista.activa { display: block; }
+
+/* Grid de tarjetas de estadísticas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 columnas */
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Cada tarjeta de estadística */
+.stat-card {
+  background-color: #1A1A1A;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.stat-icono {
+  font-size: 28px;
+}
+
+.stat-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #BFBFBF;
+  margin-bottom: 6px;
+}
+
+/* Número grande de la estadística */
+.stat-numero {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #C9A227;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+/* Variantes de color para el número */
+.stat-numero.amarillo { color: #f39c12; }
+.stat-numero.rojo     { color: #e74c3c; }
+
+.stat-sublabel {
+  font-size: 11px;
+  color: #BFBFBF;
+}
+
+/* Link clickeable dentro de la stat card */
+.stat-link {
+  font-size: 11px;
+  color: #C9A227;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Contenedor de tabla */
+.tabla-contenedor {
+  background-color: #1A1A1A;
+  border-radius: 8px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 24px;
+}
+
+/* Encabezado de la tabla */
+.tabla-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tabla-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+/* Botón "Nueva cita" */
+.btn-nueva-cita {
+  background-color: #C9A227;
+  color: #000000;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.btn-nueva-cita:hover {
+  background-color: #e0b52e;
+}
+
+/* Tabla de datos */
+.tabla {
+  width: 100%;
+  border-collapse: collapse; /* quita el espacio entre celdas */
+}
+
+/* Encabezados de la tabla */
+.tabla th {
+  text-align: left;
+  padding: 10px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #BFBFBF;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Filas de la tabla */
+.tabla td {
+  padding: 14px;
+  font-size: 14px;
+  color: #FFFFFF;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.tabla tr:hover td {
+  background-color: rgba(255,255,255,0.03); /* fondo suave al pasar el mouse */
+}
+
+/* Etiquetas de estado */
+.estado {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.estado.confirmada {
+  background-color: rgba(46,204,113,0.15);
+  color: #2ecc71;
+  border: 1px solid rgba(46,204,113,0.3);
+}
+
+.estado.pendiente {
+  background-color: rgba(243,156,18,0.15);
+  color: #f39c12;
+  border: 1px solid rgba(243,156,18,0.3);
+}
+
+.estado.destacada {
+  background-color: rgba(201,162,39,0.15);
+  color: #C9A227;
+  border: 1px solid rgba(201,162,39,0.3);
+}
+
+/* Botones pequeños de acción en la tabla */
+.btn-tabla {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  margin-right: 4px;
+}
+
+.btn-tabla.verde {
+  background-color: rgba(46,204,113,0.15);
+  color: #2ecc71;
+  border: 1px solid rgba(46,204,113,0.3);
+}
+
+.btn-tabla.rojo {
+  background-color: rgba(231,76,60,0.15);
+  color: #e74c3c;
+  border: 1px solid rgba(231,76,60,0.3);
+}
+
+.btn-tabla:hover {
+  opacity: 0.8;
+}
